@@ -1,0 +1,24 @@
+[phases.setup]
+nixPkgs = [
+  "nodejs_20",
+  "cairo",
+  "pango",
+  "libpng",
+  "libjpeg",
+  "giflib",
+  "librsvg",
+  "pixman",
+  "pkg-config",
+  "python3",
+  "gcc",
+  "gnumake"
+]
+
+[phases.install]
+cmds = ["npm ci --omit=optional"]
+
+[phases.build]
+cmds = []
+
+[start]
+cmd = "node index.js"
