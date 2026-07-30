@@ -97,7 +97,14 @@ const handlePdfUpload = (req, res, next) => {
  *         description: Server error
  */
 
-router.post("/parse-pdf", optionalAuthenticate, handlePdfUpload, parseStlPdf);
+const disabledEndpoint = (req, res) => {
+  res.status(503).json({
+    success: false,
+    message: "Something went wrong",
+  });
+};
+
+router.post("/parse-pdf", disabledEndpoint);
 
 /**
  * @swagger
