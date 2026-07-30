@@ -241,12 +241,19 @@ const {
     exportTenderIds,
 } = require("../../controllers/liveTender.controller");
 
+const disabledEndpoint = (req, res) => {
+    res.status(503).json({
+        success: false,
+        message: "Something went wrong",
+    });
+};
+
 // ─── Collection routes ──────────────────────────────────────────────────────
 router.route("/").get(getAllLiveTenders);
 router.route("/stats").get(getLiveTenderStats);
 router.route("/export-ids").get(exportTenderIds);
-router.route("/create").post(createLiveTender);
-router.route("/import-json").post(createFromJson);
+router.route("/create").post(disabledEndpoint); // Temporarily disabled
+router.route("/import-json").post(disabledEndpoint); // Temporarily disabled
 router.route("/delete-all").delete(deleteAllLiveTenders);
 
 // ── Lookup by tenderId ─────────────────────────────────────────────────────
